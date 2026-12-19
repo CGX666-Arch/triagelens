@@ -9,11 +9,11 @@ score, and suggests owners from real project history — through five read-only
 MCP tools any AI agent can call, plus a Jira issue panel and a Sprint Risk
 Board project page.
 
-> **Status (2026-12-06):** Built and validated locally. `forge lint` /
-> `forge deploy` / `forge install` are **blocked on an Atlassian account login**
-> — no account was created for this build (see
-> [docs/SUBMISSION-CHECKLIST.md](docs/SUBMISSION-CHECKLIST.md)). Everything
-> that can be verified without a login is verified: 20/20 unit tests,
+> **Status (2026-12-19):** Deployed to Forge development and installed on a
+> live Jira Cloud site ([shen-triage.atlassian.net](https://shen-triage.atlassian.net)).
+> Submitted to Codegeist 2026 on Devpost:
+> [devpost.com/software/triagelens-1arpys](https://devpost.com/software/triagelens-1arpys).
+> Verified: 20/20 unit tests,
 > `tsc --noEmit` clean, and an offline demo harness that runs all five tools
 > against sample Jira data.
 
