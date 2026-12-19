@@ -1,0 +1,173 @@
+# TriageLens — Sprint Risk Triage for Jira
+# Forge app for Codegeist 2026
+# Category: Apps for Software Teams
+# Bonus: Best app with Atlassian MCP (primary) + Best Agents via rovo:skill (secondary)
+#
+# NOTE FOR THE DEVELOPER (account step, not yet done — see docs/SUBMISSION-CHECKLIST.md):
+# This manifest carries a placeholder app id. After `forge login`, run
+# `forge register` in this directory (or recreate via `forge create`) to get a
+# real app id, then replace the placeholder below. Everything else is final.
+modules:
+  # --- Visible Jira UI -------------------------------------------------------
+  jira:issuePanel:
+    - key: triagelens-issue-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: TriageLens — Issue Risk
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  jira:projectPage:
+    - key: triagelens-project-page
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: TriageLens — Sprint Risk Board
+  # --- MCP server (Bonus: Best app with Atlassian MCP) -----------------------
+  # Exposes the five triage actions below as tools any MCP-capable agent
+  # (Rovo Studio, or a third-party agent using skills/sprint-triage/SKILL.md)
+  # can call. All tools are read-only (actionVerb: GET).
+  rovo:mcp:
+    - key: triagelens-mcp
+      name: TriageLens MCP
+      tools:
+        - get-issue-risk
+        - list-sprint-risks
+        - summarize-sprint-risks
+        - suggest-owners
+        - find-stale-blocked
+  # --- Reusable agent skill (Bonus: Best Agents) ----------------------------
+  # The same five tools, packaged with a step-by-step SKILL.md workflow so
+  # Rovo agents can run a full sprint triage without extra prompting.
+  rovo:skill:
+    - key: sprint-triage-skill
+      source:
+        dir: skills/sprint-triage
+      dependencies:
+        tools:
+          - get-issue-risk
+          - list-sprint-risks
+          - summarize-sprint-risks
+          - suggest-owners
+          - find-stale-blocked
+  # --- Actions (each backed by its own direct-export function module) --------
+  # Each action points at its OWN function module below. Forge routes an
+  # action to a direct named export (tools.<name>); the Resolver class is
+  # only for the UI invoke calls (function module `resolver`).
+  action:
+    - key: get-issue-risk
+      name: Get issue risk
+      function: get-issue-risk-fn
+      actionVerb: GET
+      description: "Score a single Jira issue's delivery risk from 0-100 and explain it.         Uses priority, staleness, overdue status, missing assignee, blockers,         issue type and age. Retur"
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: "The Jira issue key, for example PROJ-123."
+    - key: list-sprint-risks
+      name: List sprint risks
+      function: list-sprint-risks-fn
+      actionVerb: GET
+      description: "Rank the riskiest open issues in a Jira project (or a custom JQL query,         for example sprint in openSprints()) by TriageLens risk score, highest         first. Use it to answ"
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: "The Jira project key, for example PROJ."
+        jql:
+          title: Extra JQL filter
+          type: string
+          required: false
+          description: "Optional extra JQL appended with AND."
+        maxResults:
+          title: Maximum results
+          type: number
+          required: false
+          description: "How many top-risk issues to return. Defaults to 10, maximum 50."
+    - key: summarize-sprint-risks
+      name: Summarize sprint risks
+      function: summarize-risks-fn
+      actionVerb: GET
+      description: "Produce a short plain-language sprint risk briefing - counts per risk         band, the top risks with their reasons, and what the team should focus         on next."
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: "The Jira project key, for example PROJ."
+        jql:
+          title: Extra JQL filter
+          type: string
+          required: false
+          description: "Optional extra JQL appended with AND."
+        maxResults:
+          title: Maximum results
+          type: number
+          required: false
+          description: "How many top-risk issues to include. Defaults to 10, maximum 50."
+    - key: suggest-owners
+      name: Suggest owners
+      function: suggest-owners-fn
+      actionVerb: GET
+      description: "Suggest the best owners for a Jira issue from real project history: who         recently worked on issues in the same project and components, weighted         by how much open work"
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: "The Jira issue key, for example PROJ-123."
+    - key: find-stale-blocked
+      name: Find stale and blocked issues
+      function: find-stale-blocked-fn
+      actionVerb: GET
+      description: "Find open issues in a project that have gone stale (not updated for a         given number of days) or are blocked by another open issue. Use it for a         daily triage sweep be"
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: "The Jira project key, for example PROJ."
+        staleDays:
+          title: Stale after (days)
+          type: number
+          required: false
+          description: "Issues not updated for at least this many days count as stale. Defaults to 7."
+  function:
+    # UI resolver (jira:issuePanel + jira:projectPage `invoke` calls only).
+    - key: resolver
+      handler: index.handler
+    # One direct-export function module per MCP action.
+    - key: get-issue-risk-fn
+      handler: tools.getIssueRisk
+    - key: list-sprint-risks-fn
+      handler: tools.listSprintRisks
+    - key: summarize-risks-fn
+      handler: tools.summarizeSprintRisks
+    - key: suggest-owners-fn
+      handler: tools.suggestOwnersTool
+    - key: find-stale-blocked-fn
+      handler: tools.findStaleBlocked
+resources:
+  - key: main
+    path: src/frontend/index.tsx
+permissions:
+  scopes:
+    - read:jira-work
+    - read:jira-user
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  rovo:
+    tag: trilens
+    description: "Rank Jira sprint risk, explain it, and suggest owners via MCP tools."
+    keywords:
+      - triage
+      - risk
+      - sprint
+  id: ari:cloud:ecosystem::app/f216613f-5822-4bdb-994d-9dd3442b6015

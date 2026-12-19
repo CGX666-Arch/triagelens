@@ -1,0 +1,175 @@
+TriageLens — local demo (sample data, fixed clock 2026-12-06)
+Project DEMO, 5 open issues + 1 Done issue (excluded from rankings).
+
+=== Tool 1: get-issue-risk  { issueKey: "DEMO-101" } ===
+{
+  "key": "DEMO-101",
+  "summary": "Payment webhook retries fail silently after deploy",
+  "status": "In Progress",
+  "priority": "Highest",
+  "assignee": null,
+  "dueDate": "2026-12-01",
+  "score": 97,
+  "band": "Critical",
+  "contributions": [
+    {
+      "points": 30,
+      "reason": "Priority Highest (+30)"
+    },
+    {
+      "points": 20,
+      "reason": "No update for 16 days (+20)"
+    },
+    {
+      "points": 15,
+      "reason": "Overdue by 5 day(s) (due 2026-12-01) (+15)"
+    },
+    {
+      "points": 10,
+      "reason": "Unassigned (+10)"
+    },
+    {
+      "points": 12,
+      "reason": "Blocked by DEMO-104 (+12)"
+    },
+    {
+      "points": 5,
+      "reason": "Bug (+5)"
+    },
+    {
+      "points": 5,
+      "reason": "Open for 66 days (+5)"
+    }
+  ],
+  "reasons": [
+    "Priority Highest (+30)",
+    "No update for 16 days (+20)",
+    "Overdue by 5 day(s) (due 2026-12-01) (+15)",
+    "Unassigned (+10)",
+    "Blocked by DEMO-104 (+12)",
+    "Bug (+5)",
+    "Open for 66 days (+5)"
+  ],
+  "blockedBy": [
+    "DEMO-104"
+  ],
+  "daysSinceUpdate": 16,
+  "overdue": true
+}
+
+=== Tool 2: list-sprint-risks  { projectKey: "DEMO", maxResults: 5 } ===
+[
+  {
+    "key": "DEMO-101",
+    "score": 97,
+    "band": "Critical",
+    "summary": "Payment webhook retries fail silently after deploy",
+    "reasons": [
+      "Priority Highest (+30)",
+      "No update for 16 days (+20)",
+      "Overdue by 5 day(s) (due 2026-12-01) (+15)",
+      "Unassigned (+10)",
+      "Blocked by DEMO-104 (+12)",
+      "Bug (+5)",
+      "Open for 66 days (+5)"
+    ]
+  },
+  {
+    "key": "DEMO-102",
+    "score": 39,
+    "band": "Medium",
+    "summary": "Refactor checkout totals calculation",
+    "reasons": [
+      "Priority High (+22)",
+      "No update for 8 days (+12)",
+      "High-priority issue has no due date (+5)"
+    ]
+  },
+  {
+    "key": "DEMO-105",
+    "score": 39,
+    "band": "Medium",
+    "summary": "Archive old promo banners",
+    "reasons": [
+      "Priority Low (+4)",
+      "No update for 35 days (+20)",
+      "Unassigned (+10)",
+      "Open for 96 days (+5)"
+    ]
+  },
+  {
+    "key": "DEMO-104",
+    "score": 30,
+    "band": "Medium",
+    "summary": "Migrate payment provider API keys",
+    "reasons": [
+      "Priority Highest (+30)"
+    ]
+  },
+  {
+    "key": "DEMO-103",
+    "score": 18,
+    "band": "Low",
+    "summary": "Add empty-state copy to orders page",
+    "reasons": [
+      "Priority Medium (+12)",
+      "Due in 1 day(s) (2026-12-07) (+6)"
+    ]
+  }
+]
+
+=== Tool 3: summarize-sprint-risks  { projectKey: "DEMO" } ===
+Sprint risk briefing for DEMO: 5 open issue(s) — 1 Critical, 0 High, 3 Medium, 1 Low.
+Top risks:
+1. DEMO-101 (97/100, Critical) — Payment webhook retries fail silently after deploy. Why: Priority Highest (+30); No update for 16 days (+20); Overdue by 5 day(s) (due 2026-12-01) (+15); Unassigned (+10); Blocked by DEMO-104 (+12); Bug (+5); Open for 66 days (+5).
+2. DEMO-102 (39/100, Medium) — Refactor checkout totals calculation. Why: Priority High (+22); No update for 8 days (+12); High-priority issue has no due date (+5).
+3. DEMO-105 (39/100, Medium) — Archive old promo banners. Why: Priority Low (+4); No update for 35 days (+20); Unassigned (+10); Open for 96 days (+5).
+Focus next: DEMO-101 — unblock or reassign these first.
+2 higher-risk issue(s) have no owner — run suggest-owners on them.
+
+=== Tool 4: suggest-owners  { issueKey: "DEMO-101" } ===
+{
+  "issueKey": "DEMO-101",
+  "candidates": [
+    {
+      "accountId": "carol-1",
+      "displayName": "Carol Wang",
+      "recentRelatedIssues": 1,
+      "openWorkload": 1,
+      "score": -1,
+      "evidence": [
+        "Worked on 1 recent issue(s) in the same component(s) (payments).",
+        "Currently carries 1 open issue(s)."
+      ]
+    },
+    {
+      "accountId": "alice-1",
+      "displayName": "Alice Chen",
+      "recentRelatedIssues": 2,
+      "openWorkload": 5,
+      "score": 4,
+      "evidence": [
+        "Worked on 2 recent issue(s) in the same component(s) (payments).",
+        "Currently carries 5 open issue(s)."
+      ]
+    }
+  ],
+  "note": "Suggestions only — TriageLens never assigns anyone."
+}
+
+=== Tool 5: find-stale-blocked  { projectKey: "DEMO", staleDays: 7 } ===
+{
+  "projectKey": "DEMO",
+  "staleDays": 7,
+  "stale": [
+    "DEMO-101 (16d)",
+    "DEMO-102 (8d)",
+    "DEMO-105 (35d)"
+  ],
+  "blocked": [
+    "DEMO-101 blocked by DEMO-104"
+  ]
+}
+
+Done. In production these same functions run behind the rovo:mcp
+tools (manifest.yml) against live Jira data via src/jira.ts.

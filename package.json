@@ -1,0 +1,25 @@
+{
+  "description": "TriageLens — deterministic, explainable sprint risk triage for Jira, exposed as Rovo MCP tools. Codegeist 2026.",
+  "name": "triagelens",
+  "private": true,
+  "scripts": {
+    "lint": "forge lint",
+    "test": "node --test test/*.test.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "version": "1.0.0",
+  "dependencies": {
+    "@forge/api": "^8.5.1",
+    "@forge/bridge": "^7.4.0",
+    "@forge/react": "^12.6.0",
+    "@forge/resolver": "^2.0.2",
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "typescript": "^5.9.3",
+    "yaml": "^2.9.1"
+  },
+  "type": "module"
+}

@@ -1,0 +1,25 @@
+file '01-title.png'
+ duration 10
+file '02-problem.png'
+ duration 9
+file '03-arch.png'
+ duration 11
+file '04-tests.png'
+ duration 11
+file '05-tool1.png'
+ duration 11
+file '06-tools23.png'
+ duration 13
+file '07-tools45.png'
+ duration 12
+file '08-board.png'
+ duration 18
+file '09-issue.png'
+ duration 13
+file '10-skill.png'
+ duration 10
+file '11-status.png'
+ duration 11
+file '12-end.png'
+ duration 7
+file '12-end.png'

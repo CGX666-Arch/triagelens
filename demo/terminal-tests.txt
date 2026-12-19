@@ -1,0 +1,46 @@
+
+> triagelens@1.0.0 test
+> node --test test/*.test.mjs
+
+▶ manifest.yml
+  ✔ declares the Jira UI modules (1.539411ms)
+  ✔ declares rovo:mcp with a name of 30 chars or fewer and at most 50 tools (0.296365ms)
+  ✔ declares rovo:skill whose SKILL.md exists and whose name matches its directory (2.046531ms)
+  ✔ has app.rovo discovery metadata within the enforced limits (0.249524ms)
+  ✔ every MCP tool and skill dependency refers to a real action module (0.36636ms)
+  ✔ every action is read-only (actionVerb GET) and backed by a direct tools.* export (0.524327ms)
+  ✔ uses the nodejs24.x runtime and only read scopes (0.22678ms)
+  ✔ has a well-formed app id (placeholder until `forge register` replaces it) (0.292339ms)
+✔ manifest.yml (58.244408ms)
+▶ bandFor
+  ✔ maps scores to bands at the documented thresholds (1.05899ms)
+✔ bandFor (2.538921ms)
+▶ scoreIssue
+  ✔ scores the worst issue Critical with every reason listed (3.610298ms)
+  ✔ scores a stale high-priority story Medium (0.278618ms)
+  ✔ scores a fresh low-risk task Low (0.270025ms)
+  ✔ treats the 30-point band edge as Medium (0.270375ms)
+  ✔ never exceeds 100 (0.237887ms)
+✔ scoreIssue (5.393695ms)
+▶ rankIssues
+  ✔ ranks highest first, breaks ties by key, and drops Done issues (10.303943ms)
+✔ rankIssues (10.630433ms)
+▶ summarizeRisks
+  ✔ produces a briefing naming the top risk and the focus (0.73295ms)
+  ✔ handles an empty sprint plainly (0.235914ms)
+✔ summarizeRisks (1.260202ms)
+▶ suggestOwners
+  ✔ prefers relevant experience but penalises heavy open load (0.841152ms)
+  ✔ returns no candidates when nobody worked on the components (0.199649ms)
+✔ suggestOwners (1.262995ms)
+▶ parseJiraIssue
+  ✔ normalizes a raw Jira Cloud REST issue, including blockers (0.667121ms)
+✔ parseJiraIssue (0.836746ms)
+ℹ tests 20
+ℹ suites 7
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 377.84943
